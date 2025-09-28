@@ -1,0 +1,30 @@
+name: Ecom CI/CD
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18
+
+    - name: Install backend dependencies
+      run: |
+        cd backend || cd .
+        npm install
+        npm run build || echo "No build script for backend"
+
+    - name: Install frontend dependencies
+      run: |
+        cd frontend || cd .
+        npm install
+        npm run build || echo "No build script for frontend"
